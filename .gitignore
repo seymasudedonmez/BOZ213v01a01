@@ -1,0 +1,121 @@
+#e01a01c01
+#Tic-Tac-Toe Oyun Kodları
+
+from random import randrange
+
+# Tahta Oluşturma
+tahta = [[1, 2, 3],
+         [4, 'X', 6],
+         [7, 8, 9]]
+
+# Tahtayı ekrana yazdıran fonksiyon
+def tahta_yazdir(tahta):
+    print("+" + 7 * "-" + "+" + 7 * "-" + "+" + 7 * "-" + "+")
+    for satir in tahta:
+        print("|       |       |       |")
+        print(f"|   {satir[0]}   |   {satir[1]}   |   {satir[2]}   |")
+        print("|       |       |       |")
+        print("+" + 7 * "-" + "+" + 7 * "-" + "+" + 7 * "-" + "+")
+
+# Oyun bitti mi? diye kontrol eden fonksiyon
+def kazanan_kontrolu(tahta, oyuncu):
+# Satırlar
+    for i in range(3):
+        if tahta[i][0] == tahta[i][1] == tahta[i][2] == oyuncu:
+            return True
+# Sütunlar
+    for i in range(3):
+        if tahta[0][i] == tahta[1][i] == tahta[2][i] == oyuncu:
+            return True
+# Çaprazlar
+    if tahta[0][0] == tahta[1][1] == tahta[2][2] == oyuncu:
+        return True
+    if tahta[0][2] == tahta[1][1] == tahta[2][0] == oyuncu:
+        return True
+    return False
+
+# Boş alan var mı? kontrol eder
+def bos_var_mi(tahta):
+    for satir in tahta:
+        for hucre in satir:
+            if type(hucre) == int:
+                return True
+    return False
+
+# Bilgisayarın hamlesi
+def bilgisayar_hamle(tahta):
+    bos_kareler = []
+
+# Boş kareleri bul
+    sayi = 1
+    for i in range(3):
+        for j in range(3):
+            if type(tahta[i][j]) == int:
+                bos_kareler.append(sayi)
+            sayi += 1
+
+# Eğer boş kare varsa rastgele şekilde bir tane seçer
+    if bos_kareler:
+        secilen = bos_kareler[randrange(len(bos_kareler))]
+
+# Seçilen kareyi bulur ve X koyar
+        for i in range(3):
+            for j in range(3):
+                if tahta[i][j] == secilen:
+                    tahta[i][j] = 'X'
+
+# Oyun başlar
+tahta_yazdir(tahta)
+
+while True:
+# Kullanıcının hamlesi
+    hamle=input("Lütfen hamle yap: ")
+
+    try:
+        hamle=int(hamle)
+    except:
+        print("Lütfen bir sayı gir: (1-9 arası)")
+        continue
+
+    if hamle<1 or hamle>9:
+        print("Yanlış deneme yaptın. 1 ve 9 arasında sayı seçmelisin.")
+        continue
+
+# Hamleyi tahtada bul ve uygula
+    yapildi = False
+    for i in range(3):
+        for j in range(3):
+            if tahta[i][j] == hamle:
+                tahta[i][j] ='O'
+                yapildi = True
+                
+    if not yapildi:
+        print("Bu kare dolu. Başka yer seçmelisin.")
+        continue
+
+    tahta_yazdir(tahta)
+
+# Oyuncu kazandı mı?
+    if kazanan_kontrolu(tahta, 'O'):
+        print("Kazandın!")
+        break
+
+# Boş yer yoksa beraberlik
+    if not bos_var_mi(tahta):
+        print("Kazanan yok ve oyun bitti.")
+        break
+
+# Bilgisayarın hamlesi
+    bilgisayar_hamle(tahta)
+    tahta_yazdir(tahta)
+
+# Bilgisayar kazandı mı?
+    if kazanan_kontrolu(tahta, 'X'):
+        print("Bilgisayar Kazandı.")
+        break
+
+# Beraberlik
+    if not bos_var_mi(tahta):
+        print("Kazanan yok ve oyun bitti.")
+        break
+    
